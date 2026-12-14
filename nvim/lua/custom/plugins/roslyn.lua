@@ -2,13 +2,9 @@ return {
   {
     'seblyng/roslyn.nvim',
     config = function()
-      local csharp_lsp_path = vim.fn.expand '$MASON/packages/roslyn/libexec/Microsoft.CodeAnalysis.LanguageServer.dll'
       local cmd = {
-        'dotnet',
-        csharp_lsp_path,
+        'roslyn-language-server',
         '--stdio',
-        '--logLevel=Information',
-        '--extensionLogDirectory=' .. vim.fs.dirname(vim.lsp.log.get_filename()),
       }
 
       vim.lsp.config('roslyn', {

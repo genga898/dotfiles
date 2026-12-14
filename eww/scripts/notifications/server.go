@@ -95,8 +95,16 @@ func (s *Server) Notify(appName string, replacesId uint32, appIcon string, summa
 	}
 
 	actionList := make([][]string, 0)
-	for i := 0; i < len(actions); i += 2 {
-		actionList = append(actionList, []string{actions[i], actions[i+1]})
+
+	for i := 0; i+1 < len(actions); i += 2 {
+		id, label := actions[i], actions[i+1]
+		if label == "" {
+			continue // irrelevant: nothing to show/click
+		}
+		if id == "default" || id == "" {
+			continue
+		}
+		actionList = append(actionList, []string{id, label})
 	}
 
 	details := NotificationDetails{
@@ -163,13 +171,14 @@ func (s Server) GetCapabilities() ([]string, *dbus.Error) {
 	return []string{"actions", "body", "body-hyperlinks", "body-markup", "icon-static", "persistence", "sound"}, nil
 }
 
-func (s Server) ActionInvoked(id uint32, action string) {
+func (s Server) ActionInvoked(id uint32, action string) *dbus.Error {
 
 	err := s.conn.Emit(dbus.ObjectPath(DBusPath), DBusInterface+".ActionInvoked", id, action)
 	if err != nil {
 		fmt.Println("Failed to emit ActionInvoked signal: %v", err)
 	}
 	fmt.Println("ActionInvoked")
+	return nil
 }
 
 func (s Server) InvokeAction(id uint32, action string) {

@@ -7,18 +7,26 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
-  "icon_theme": "Bearded Icon Theme",
-  "assistant": {
+  "project_panel": {
+    "dock": "left"
+  },
+  "edit_predictions": {
+    "provider": "zed"
+  },
+  "agent_buffer_font_size": 13.0,
+  "ui_font_family": "FreeSans",
+  "icon_theme": {
+    "mode": "system",
+    "light": "Bearded Icon Theme",
+    "dark": "Bearded Icon Theme"
+  },
+  "agent": {
     "default_model": {
       "provider": "zed.dev",
       "model": "claude-3-5-sonnet-20240620"
     },
-    "version": "2"
   },
-  "theme": "Bearded Theme Black Amethyst",
-  "features": {
-    "edit_prediction_provider": "zed"
-  },
+  "theme": "Base16 Catppuccin Mocha",
   "inlay_hints": {
     "enabled": true,
     "show_type_hints": true,
@@ -28,7 +36,7 @@
   },
   "restore_on_startup": "last_workspace",
   "languages": {
-    "Vue.js": {
+    "Vue": {
       "language_servers": [
         "vue-language-server",
         "prettier",
@@ -39,7 +47,6 @@
       ],
       "formatter": "language_server",
       "show_edit_predictions": true,
-      "format_on_save": "prettier" 
     },
     "CSharp": {
       "show_edit_predictions": true,
@@ -47,7 +54,6 @@
       "language_servers": [
         "omnisharp"
       ],
-      "format_on_save": "language_server"
     },
     "JavaScript": {
       "code_actions_on_format": {
@@ -58,7 +64,6 @@
         "prettier",
         "eslint"
       ],
-      "format_on_save": "language_server"
     },
     "TypeScript": {
       "code_actions_on_format": {
@@ -103,7 +108,7 @@
     "font_weight": 50
   },
   "buffer_font_family": "JetBrainsMono Nerd Font",
-  "buffer_font_weight": 450,
+  "buffer_font_weight": 350.0,
   "vim_mode": true,
   "autosave": {
     "after_delay": {

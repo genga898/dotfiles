@@ -4,7 +4,7 @@
     :class "home"
     :orientation "h"
     (button
-      :onclick "walker"
+      :onclick "vicinae toggle"
       "❄")))
 
 (defwidget workspaces [ ]

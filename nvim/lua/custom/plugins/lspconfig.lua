@@ -42,31 +42,22 @@ return {
           },
         },
       })
-      -- Vue language server config
-      local vue_language_server_path = vim.fn.stdpath 'data' .. 'mason/packages/vue-language-server/node_modules/@vue/language-server'
-      local tsserver_filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' }
-      local vue_plugin = {
-        name = '@vue/typescript-plugin',
-        location = vue_language_server_path,
-        languages = { 'vue' },
-        configNamespace = 'typescript',
-      }
-      local vtsls_config = {
-        settings = {
-          vtsls = {
-            tsserver = {
-              globalPlugins = {
-                vue_plugin,
-              },
-            },
-          },
+
+      vim.lsp.config('emmet_language_server', {
+        filetypes = vim.list_extend({ 'razor' }, vim.lsp.config.emmet_language_server.filetypes),
+        init_options = {
+          includeLanguages = { razor = 'html' },
         },
-        filetypes = tsserver_filetypes,
-      }
+      })
 
-      vim.lsp.config('vtsls', vtsls_config)
+      vim.lsp.config('tailwindcss', {
+        filetypes = vim.list_extend({ 'razor' }, vim.lsp.config.tailwindcss.filetypes),
+        init_options = {
+          includeLanguages = { razor = 'html' },
+        },
+      })
 
-      enable { 'lua_ls', 'rust_analyzer', 'nixd', 'gleam', 'biome', 'qmlls', 'vue-ls', 'vtsls', 'html', 'tailwindcss', 'zls', 'roslyn', 'cssls' }
+      enable { 'lua_ls', 'rust_analyzer', 'nixd', 'gleam', 'biome', 'qmlls', 'vtsls', 'html', 'tailwindcss', 'zls', 'roslyn', 'cssls', 'gopls' }
 
       vim.api.nvim_create_autocmd('LspAttach', {
         callback = function(args)
@@ -138,7 +129,6 @@ return {
 
       local ensure_installed = {
         'stylua', -- Used to format Lua code
-        'vue_ls',
         'html',
         'emmet_language_server',
       }

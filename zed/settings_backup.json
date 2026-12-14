@@ -7,6 +7,13 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "agent_buffer_font_size": 13.0,
+  "ui_font_family": "FreeSans",
+  "icon_theme": {
+    "mode": "system",
+    "light": "Bearded Icon Theme",
+    "dark": "Bearded Icon Theme"
+  },
   "assistant": {
     "default_model": {
       "provider": "zed.dev",
@@ -14,9 +21,9 @@
     },
     "version": "2"
   },
-  "theme": "Ayu Dark",
+  "theme": "Base16 Catppuccin Mocha",
   "features": {
-    "inline_completion_provider": "zed"
+    "edit_prediction_provider": "zed"
   },
   "inlay_hints": {
     "enabled": true,
@@ -27,7 +34,7 @@
   },
   "restore_on_startup": "last_workspace",
   "languages": {
-    "Vue.js": {
+    "Vue": {
       "language_servers": [
         "vue-language-server",
         "prettier",
@@ -37,16 +44,14 @@
         "vscode-html-language-server"
       ],
       "formatter": "language_server",
-      "show_inline_completions": true,
-      "format_on_save": "prettier" 
+      "show_edit_predictions": true,
     },
     "CSharp": {
-      "show_inline_completions": true,
+      "show_edit_predictions": true,
       "formatter": "language_server",
       "language_servers": [
         "omnisharp"
       ],
-      "format_on_save": "language_server"
     },
     "JavaScript": {
       "code_actions_on_format": {
@@ -57,7 +62,6 @@
         "prettier",
         "eslint"
       ],
-      "format_on_save": "language_server"
     },
     "TypeScript": {
       "code_actions_on_format": {
@@ -95,14 +99,14 @@
     "git_status": true
   },
   "ui_font_size": 15,
-  "buffer_font_size": 13,
+  "buffer_font_size": 13.0,
   "terminal": {
     "font_family": "JetBrainsMono Nerd Font",
     "font_size": 13,
     "font_weight": 50
   },
   "buffer_font_family": "JetBrainsMono Nerd Font",
-  "buffer_font_weight": 400,
+  "buffer_font_weight": 350.0,
   "vim_mode": true,
   "autosave": {
     "after_delay": {
