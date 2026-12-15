@@ -19,7 +19,7 @@
       (for workspace in workspaces
         (button
           :class "workspace ${current_workspace == workspace.id ? "current" : ""}"
-          :onclick "hyprctl dispatch workspace ${workspace.id}"
+          :onclick "hyprctl dispatch 'hl.dsp.focus({ workspace = ${workspace.id}})'"
           (label
             :text "${current_workspace == workspace.id ? "◉" : "ⵔ"}"))))))
 
