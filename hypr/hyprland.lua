@@ -68,7 +68,7 @@ hl.config({
 		inactive_opacity = 1.0,
 
 		shadow = {
-			enabled = true,
+			enabled = false,
 			range = 4,
 			render_power = 3,
 			color = "rgba(1a1a1aee)",
@@ -97,6 +97,10 @@ hl.config({
 	misc = {
 		force_default_wallpaper = -1,
 		disable_hyprland_logo = true,
+	},
+	scrolling = {
+		column_width = 0.8,
+		direction = "right",
 	},
 })
 
@@ -136,7 +140,7 @@ hl.config({
 
 -- Placeholder from the stock config; delete if you don't own this mouse
 hl.device({
-	name = "epic-mouse-v1",
+	name = "synps/2-synaptics-touchpad",
 	sensitivity = 1.0,
 })
 
@@ -156,6 +160,11 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo()) -- dwindle
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle
+
+hl.bind("CTRL + SHIFT + l", hl.dsp.layout("move +col"))
+hl.bind("CTRL + SHIFT + h", hl.dsp.layout("move -col"))
+hl.bind(mod .. "+ SHIFT + l", hl.dsp.layout("swapcol r"))
+hl.bind(mod .. "+ SHIFT + h", hl.dsp.layout("swapcol l"))
 
 -- Move focus with mainMod + arrow keys
 for _, direction in ipairs({ "left", "right", "up", "down" }) do
@@ -224,4 +233,12 @@ hl.window_rule({
 	name = "no-blur-unnamed",
 	match = { class = "^$", title = "^$" },
 	no_blur = true,
+})
+
+hl.workspace_rule({
+	workspace = "3",
+	layout = "scrolling",
+	layout_opts = {
+		direction = "right",
+	},
 })
